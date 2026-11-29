@@ -18,6 +18,8 @@ if GetLocale() == "deDE" then
     L["Hide minimap icon"] = "Minikarten-Symbol ausblenden";
     L["Hide minimap icon tooltip"] = "Blendet das Minikartensymbol für dieses Addon aus. Sie können die Einstellungen weiterhin aufrufen, indem Sie /gnd eingeben oder das Addon-Fach verwenden.";
     L["Officer note warning"] = "Du hast keinen Zugriff auf Offiziersnotizen. Die Offiziersnotiz-Einstellung wird nicht korrekt funktionieren.";
+    L["Account-wide settings"] = "Accountweite Einstellungen";
+    L["Settings that can be customized per character"] = "Einstellungen, die pro Charakter angepasst werden können";
     L["Use character settings"] = "Charakterspezifische Einstellungen verwenden";
     L["Use character settings tooltip"] = "Speichert die Einstellungen für Offiziersnotiz und Sonderzeichen nur für diesen Charakter statt accountweit. Alle anderen Einstellungen bleiben accountweit.";
 end

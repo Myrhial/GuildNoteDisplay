@@ -433,6 +433,7 @@ function app.Settings()
 	app.Category = category
 
 	layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(C_AddOns.GetAddOnMetadata(appName, "Version")))
+	layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L["Account-wide settings"]))
 
 	local CreateCheckbox = Settings.CreateCheckbox or Settings.CreateCheckBox
 
@@ -532,6 +533,35 @@ function app.Settings()
 		CreateCheckbox(category, setting, tooltip)
 	end
 
+	do -- checkbox
+		local variable = "display_party_raid_chat"
+		local name = L["Display in party and raid chat"]
+		local tooltip = L["Display in party and raid chat tooltip"]
+		local defaultValue = true
+
+		local setting = RegisterSetting(variable, defaultValue, name)
+		CreateCheckbox(category, setting, tooltip)
+	end
+
+	do -- checkbox
+		local variable = "hide"
+		local name = L["Hide minimap icon"]
+		local tooltip = L["Hide minimap icon tooltip"]
+		local defaultValue = false
+
+		local setting = RegisterSetting(variable, defaultValue, name)
+		CreateCheckbox(category, setting, tooltip)
+		setting:SetValueChangedCallback(function()
+			if GuildNoteDisplayDB["hide"] == false then
+				app.MinimapIcon:Show(appName)
+			else
+				app.MinimapIcon:Hide(appName)
+			end
+		end)
+	end
+
+	layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L["Settings that can be customized per character"]))
+
 	do -- checkbox (per character)
 		local variable = "use_character_settings"
 		local name = L["Use character settings"]
@@ -581,32 +611,5 @@ function app.Settings()
 
 		local setting = RegisterCharacterSetting(variable, defaultValue, name)
 		CreateCheckbox(category, setting, GetTooltip)
-	end
-
-	do -- checkbox
-		local variable = "display_party_raid_chat"
-		local name = L["Display in party and raid chat"]
-		local tooltip = L["Display in party and raid chat tooltip"]
-		local defaultValue = true
-
-		local setting = RegisterSetting(variable, defaultValue, name)
-		CreateCheckbox(category, setting, tooltip)
-	end
-
-	do -- checkbox
-		local variable = "hide"
-		local name = L["Hide minimap icon"]
-		local tooltip = L["Hide minimap icon tooltip"]
-		local defaultValue = false
-
-		local setting = RegisterSetting(variable, defaultValue, name)
-		CreateCheckbox(category, setting, tooltip)
-		setting:SetValueChangedCallback(function()
-			if GuildNoteDisplayDB["hide"] == false then
-				app.MinimapIcon:Show(appName)
-			else
-				app.MinimapIcon:Hide(appName)
-			end
-		end)
 	end
 end
