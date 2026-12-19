@@ -328,7 +328,7 @@ end
 
 -- Adds the guild note to the party and raid chat
 function app.AddGuildNoteToPartyRaidChat(self, event, msg, author, ...)
-    if GuildNoteDisplayDB["display_party_raid_chat"] and (event == "CHAT_MSG_PARTY" or event == "CHAT_MSG_PARTY_LEADER" or event == "CHAT_MSG_RAID" or event == "CHAT_MSG_RAID_LEADER") then
+    if GuildNoteDisplayDB["display_party_raid_chat"] and (event == "CHAT_MSG_PARTY" or event == "CHAT_MSG_PARTY_LEADER" or event == "CHAT_MSG_RAID" or event == "CHAT_MSG_RAID_LEADER" or event == "CHAT_MSG_INSTANCE_CHAT" or event == "CHAT_MSG_INSTANCE_CHAT_LEADER") then
         local guildNote = app.FindGuildNoteForPlayer(author, app.GetSetting("use_officer_note"))
         local shortName = Ambiguate(author, "short")
         local guildNoteForCompare, shortNameForCompare, isDifferent = app.NormalizeAndCompare(guildNote, shortName)
@@ -382,6 +382,8 @@ function app.AddMessageEventFilters()
 		ChatFrame_AddMessageEventFilter("CHAT_MSG_PARTY_LEADER", app.AddGuildNoteToPartyRaidChat)
 		ChatFrame_AddMessageEventFilter("CHAT_MSG_RAID", app.AddGuildNoteToPartyRaidChat)
 		ChatFrame_AddMessageEventFilter("CHAT_MSG_RAID_LEADER", app.AddGuildNoteToPartyRaidChat)
+		ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT", app.AddGuildNoteToPartyRaidChat)
+		ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT_LEADER", app.AddGuildNoteToPartyRaidChat)
 	end
 end
 
